@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-deep: #183D32;
+  --color-forest-hover: #214F41;
+  --color-mountain-green: #477A5C;
+  --color-mist-sage: #A8BFA5;
+  --color-warm-cream: #F5F2E9;
+  --color-cream-soft: #FAF8F2;
+  --color-stone-grey: #D9DED8;
+  --color-earth-brown: #87664D;
+  --color-warning-amber: #F2B544;
+  --color-alert-orange: #E87936;
+  --color-danger-red: #C94040;
+  --color-risk-low: #3D9565;
+  --color-risk-moderate: #E9C34A;
+  --color-risk-high: #E87936;
+  --color-risk-very-high: #C94040;
+  --color-ink-primary: #1D2B24;
+  --color-ink-secondary: #4B5B52;
+  --color-ink-muted: #6C7B72;
+
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Meetei Mayek", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Meetei Mayek", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Devanagari", "Noto Sans Bengali", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F2E9;
+    color: #1D2B24;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #477A5C;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar suited to Warm Cream / Deep Forest Green */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ECE8DD;
+}
+::-webkit-scrollbar-thumb {
+  background: #BCC5BC;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8FA095;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: #143229;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #2C594B;
+}
+
+/* Leaflet map refinement to match Himalayan Earth & Safety */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #E8ECE7;
+  z-index: 1;
+}
+.leaflet-popup-content-wrapper {
+  background: #FAF8F2;
+  color: #1D2B24;
+  border: 1px solid #D9DED8;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(24, 61, 50, 0.14);
+}
+.leaflet-popup-tip {
+  background: #FAF8F2;
+}
+.leaflet-control-zoom a {
+  background-color: #FAF8F2 !important;
+  color: #183D32 !important;
+  border-color: #D9DED8 !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: #ECE8DD !important;
+}
+.leaflet-control-attribution {
+  background: rgba(250, 248, 242, 0.85) !important;
+  color: #4B5B52 !important;
+  font-size: 10px !important;
+}
+
+/* Subtle calm animations for the split-screen Himalayan authentication view */
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes authMistDrift {
+  0% {
+    transform: translateX(-3%) scale(1.04);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translateX(3%) scale(1.06);
+    opacity: 0.36;
+  }
+  100% {
+    transform: translateX(-3%) scale(1.04);
+    opacity: 0.24;
+  }
+}
+
+@keyframes authHeroScale {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.auth-fade-in {
+  animation: authFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.auth-hero-image {
+  animation: authHeroScale 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.auth-mist-layer {
+  animation: authMistDrift 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-fade-in,
+  .auth-hero-image,
+  .auth-mist-layer,
+  .risk-pulse-ring {
+    animation: none !important;
+  }
+}
+
+/* Pulsing attention ring for high & very-high risk Leaflet markers */
+@keyframes riskPulseRing {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0.08;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.risk-pulse-wrapper {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.risk-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.risk-pulse-high .risk-pulse-ring {
+  border: 2.5px solid #E87936;
+  background: rgba(232, 121, 54, 0.22);
+  animation: riskPulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.risk-pulse-very-high .risk-pulse-ring {
+  border: 2.5px solid #C94040;
+  background: rgba(201, 64, 64, 0.28);
+  animation: riskPulseRing 1.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.risk-pulse-ring-delay {
+  animation-delay: 0.78s !important;
+}

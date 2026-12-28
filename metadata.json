@@ -1,0 +1,6 @@
+{
+  "name": "ParvatRaksha",
+  "description": "AI-powered landslide early warning, GIS risk monitoring, and community safety platform for Northeast India.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
